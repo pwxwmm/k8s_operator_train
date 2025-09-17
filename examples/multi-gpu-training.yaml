@@ -1,0 +1,49 @@
+apiVersion: training.example.com/v1
+kind: PyJob
+metadata:
+  name: multi-gpu-training
+  namespace: default
+spec:
+  image: "pytorch/pytorch:2.0-cuda11.7-cudnn8-devel"
+  command:
+    - "python"
+    - "-c"
+    - |
+      import torch
+      import torch.distributed as dist
+      import time
+      
+      print("Starting multi-GPU training simulation...")
+      print(f"CUDA available: {torch.cuda.is_available()}")
+      
+      if torch.cuda.is_available():
+          gpu_count = torch.cuda.device_count()
+          print(f"GPU count: {gpu_count}")
+          
+          for i in range(gpu_count):
+              print(f"GPU {i}: {torch.cuda.get_device_name(i)}")
+          
+          # Simulate multi-GPU training
+          for epoch in range(3):
+              print(f"Epoch {epoch + 1}/3 - Multi-GPU training")
+              for gpu_id in range(gpu_count):
+                  with torch.cuda.device(gpu_id):
+                      # Simulate some computation
+                      x = torch.randn(1000, 1000).cuda()
+                      y = torch.mm(x, x.t())
+                      print(f"  GPU {gpu_id}: Computation completed")
+              time.sleep(3)  # Simulate training time
+          
+          print("Multi-GPU training completed successfully!")
+      else:
+          print("No GPU available, falling back to CPU training")
+          for epoch in range(3):
+              print(f"Epoch {epoch + 1}/3 - CPU training")
+              time.sleep(2)
+          print("CPU training completed!")
+  gpu: 4
+  restartPolicy: "Never"
+  resources:
+    cpu: "8"
+    memory: "16Gi"
+  timeoutSeconds: 600  # 10 minutes timeout

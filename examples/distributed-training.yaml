@@ -1,0 +1,85 @@
+apiVersion: training.example.com/v1
+kind: PyJob
+metadata:
+  name: distributed-training
+  namespace: default
+spec:
+  image: "pytorch/pytorch:2.0-cuda11.7-cudnn8-devel"
+  command:
+    - "python"
+    - "-c"
+    - |
+      import torch
+      import torch.distributed as dist
+      import torch.multiprocessing as mp
+      import os
+      import time
+      
+      def train_process(rank, world_size):
+          """Training process for distributed training"""
+          print(f"Starting training process on rank {rank}")
+          
+          # Initialize the process group
+          os.environ['MASTER_ADDR'] = 'localhost'
+          os.environ['MASTER_PORT'] = '12355'
+          dist.init_process_group("nccl", rank=rank, world_size=world_size)
+          
+          # Set device
+          device = torch.device(f'cuda:{rank}')
+          torch.cuda.set_device(device)
+          
+          # Create model
+          model = torch.nn.Linear(1000, 1000).to(device)
+          model = torch.nn.parallel.DistributedDataParallel(model)
+          
+          # Simulate training
+          for epoch in range(2):
+              print(f"Rank {rank}: Epoch {epoch + 1}/2")
+              
+              # Create dummy data
+              data = torch.randn(64, 1000).to(device)
+              target = torch.randn(64, 1000).to(device)
+              
+              # Forward pass
+              output = model(data)
+              loss = torch.nn.functional.mse_loss(output, target)
+              
+              # Backward pass
+              loss.backward()
+              
+              print(f"Rank {rank}: Loss = {loss.item():.4f}")
+              
+              # Synchronize
+              dist.barrier()
+              time.sleep(1)
+          
+          print(f"Rank {rank}: Training completed")
+          dist.destroy_process_group()
+      
+      def main():
+          print("Starting distributed training simulation...")
+          
+          if torch.cuda.is_available():
+              world_size = torch.cuda.device_count()
+              print(f"Using {world_size} GPUs for distributed training")
+              
+              if world_size > 1:
+                  # Use multiprocessing for distributed training
+                  mp.spawn(train_process, args=(world_size,), nprocs=world_size, join=True)
+              else:
+                  print("Only one GPU available, running single GPU training")
+                  train_process(0, 1)
+          else:
+              print("No GPU available, running CPU training")
+              train_process(0, 1)
+          
+          print("Distributed training completed successfully!")
+      
+      if __name__ == "__main__":
+          main()
+  gpu: 4
+  restartPolicy: "Never"
+  resources:
+    cpu: "8"
+    memory: "16Gi"
+  timeoutSeconds: 900  # 15 minutes timeout

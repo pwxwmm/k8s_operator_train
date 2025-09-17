@@ -1,0 +1,7 @@
+resources:
+- manager.yaml
+# +kubebuilder:scaffold:managermanifest
+
+patches:
+# [PROMETHEUS] To enable prometheus monitor, uncomment all the sections with [PROMETHEUS] prefix.
+#- manager_prometheus_metrics_patch.yaml
