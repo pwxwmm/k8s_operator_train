@@ -135,6 +135,7 @@ kubectl get nodes -o json | jq '.items[].status.allocatable | {nvidia.com/gpu}'
 ### 获取帮助
 
 - 查看详细文档：[README.md](README.md)
+- 技术博客：[CSDN博客 - 从零开始构建Kubernetes Operator](https://mmwei.blog.csdn.net/article/details/151804974)
 - 提交问题：[GitHub Issues](https://github.com/pwxwmm/k8s_operator_train/issues)
 - 联系作者：1300042631@qq.com / mmwei3@iflytek.com
 

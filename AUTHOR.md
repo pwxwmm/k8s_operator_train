@@ -31,6 +31,7 @@
 如有问题或建议，请通过以下方式联系：
 
 - GitHub Issues: [项目Issues](https://github.com/pwxwmm/k8s_operator_train/issues)
+- CSDN博客: [从零开始构建Kubernetes Operator](https://mmwei.blog.csdn.net/article/details/151804974)
 - 邮箱: 1300042631@qq.com 或 mmwei3@iflytek.com
 
 ---

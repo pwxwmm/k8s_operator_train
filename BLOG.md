@@ -4,6 +4,7 @@
 > **邮箱**: 1300042631@qq.com / mmwei3@iflytek.com  
 > **日期**: 2025年08月16日  
 > **项目地址**: [GitHub - PyJob Operator](https://github.com/pwxwmm/k8s_operator_train)  
+> **CSDN博客**: [从零开始构建Kubernetes Operator](https://mmwei.blog.csdn.net/article/details/151804974)  
 
 ## 引言
 
@@ -365,10 +366,11 @@ kubectl delete pyjob <name>
 ---
 
 **项目地址**: [GitHub - PyJob Operator](https://github.com/pwxwmm/k8s_operator_train)  
+**CSDN博客**: [从零开始构建Kubernetes Operator](https://mmwei.blog.csdn.net/article/details/151804974)  
 **联系方式**: 1300042631@qq.com / mmwei3@iflytek.com
 
 如果你对这个项目感兴趣，欢迎Star、Fork和提交Issue！让我们一起推动云原生技术的发展！ 🚀
 
 ---
 
-*本文首发于个人技术博客，转载请注明出处。*
+*本文首发于[CSDN技术博客](https://mmwei.blog.csdn.net/article/details/151804974)，转载请注明出处。*

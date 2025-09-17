@@ -3,6 +3,8 @@
 一个用于管理深度学习训练任务的 Kubernetes Operator，支持 GPU 训练、分布式训练和持久化存储。
 这个PyJob Operator项目是一个完整的、生产就绪的Kubernetes Operator实现，它不仅展示了Operator开发的最佳实践，还提供了丰富的示例和详细的文档。无论是学习Kubernetes Operator开发，还是作为实际项目的起点，都具有很高的价值。可以帮助SRE和运维开发工程师们在运维的海洋里尽情扩展定制。这也是我入手的第一个operator实现，给我带来了很大的启发，也是因为这个我学习了contorller和operator的区别以及理解有状态和无状态的区别，包括哪些适合daemonset，不需要早轮子，哪些是需要定制开发的场景，如果你也刚好接触operator可以一起交流，1300042631@qq.com。
 这个operator的开发和2022年时二次开发openstack-nova组件还是不太一样的，不过都能学习到很多优秀的逻辑和思维以及异常处理，我认为思想非常重要，因为思想决定目标。哈哈😄
+
+- CSDN博客: [从零开始构建Kubernetes Operator](https://mmwei.blog.csdn.net/article/details/151804974)
 ## 📖 目录
 
 - [项目概述](#项目概述)
@@ -575,6 +577,7 @@ git push origin feature/your-feature-name
 ## 📞 联系我们
 
 - GitHub Issues: [项目 Issues](https://github.com/pwxwmm/k8s_operator_train/issues)
+- CSDN博客: [从零开始构建Kubernetes Operator](https://mmwei.blog.csdn.net/article/details/151804974)
 - 邮箱: 1300042631@qq.com / mmwei3@iflytek.com
 - 作者: mmwei3
 - 创建日期: 2025-08-16
